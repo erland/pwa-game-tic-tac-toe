@@ -2,12 +2,12 @@
 
 ## Current status
 
-Step 1 completed. The base frontend project and app shell are initialized.
+Step 2 completed. The game state model and new-game initialization are implemented.
 
 ## Steps
 
 - [x] Step 1 — Set up base frontend project and app shell.
-- [ ] Step 2 — Implement game state model and new-game initialization.
+- [x] Step 2 — Implement game state model and new-game initialization.
 - [ ] Step 3 — Implement win, draw, and active-state detection.
 - [ ] Step 4 — Implement validated human move handling.
 - [ ] Step 5 — Implement legal computer move selection.
@@ -60,3 +60,33 @@ Changed files:
 
 Known follow-ups:
 - Step 2 should add the game state model and new-game initialization.
+
+### Step 2 — Implement game state model and new-game initialization
+
+Completed.
+
+Architecture pass:
+- Added a dependency-free game state module under `src/game/` so later rules, move handling, and UI steps can share one state contract.
+- Affected files: `src/game/gameState.js`, `test/gameState.test.js`, `docs/agent-progress.md`.
+- Stable contracts: board state contains exactly nine cells; default human symbol is `X`; default computer symbol is `O`; default starting player is human; active status is represented by `active`.
+- Tests: added Node test coverage for initial state, reset behavior, configurable symbols and starting player, and valid board index boundaries.
+- Risks/assumptions: result evaluation and move application are intentionally deferred to later steps.
+
+Implementation pass:
+- Added constants for cell states, players, game statuses, and board size.
+- Added `createNewGameState()` for initial game creation.
+- Added `resetGameState()` for clearing board and result state while preserving or overriding symbols.
+- Added `isValidCellIndex()` as a small board-boundary helper for future move validation.
+
+Verification:
+- `npm test` — passed; 5 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/game/gameState.js`
+- `test/gameState.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 3 should add win, draw, and active-state detection using this game state model.
+
