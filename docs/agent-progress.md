@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 12 completed. Optional score tracking is available and verified.
+Step 13 completed. Mobile-first responsive styling is implemented and verified.
 
 ## Steps
 
@@ -18,7 +18,7 @@ Step 12 completed. Optional score tracking is available and verified.
 - [x] Step 10 — Add result messages and winning-cell highlights.
 - [x] Step 11 — Add New Game behavior.
 - [x] Step 12 — Add optional score tracking if desired.
-- [ ] Step 13 — Implement responsive mobile-first styling.
+- [x] Step 13 — Implement responsive mobile-first styling.
 - [ ] Step 14 — Refine desktop layout.
 - [ ] Step 15 — Add keyboard accessibility.
 - [ ] Step 16 — Add screen-reader labels and live status announcements.
@@ -405,3 +405,35 @@ Changed files:
 
 Known follow-ups:
 - Step 13 should implement responsive mobile-first styling.
+
+
+### Step 13 — Implement responsive mobile-first styling
+
+Completed.
+
+Architecture pass:
+- Scoped this step to CSS and verification only; no game logic, board behavior, or desktop-specific two-column layout changes were added.
+- Affected files: `src/styles.css`, `test/responsiveStyles.test.js`, `docs/agent-progress.md`.
+- Stable contracts: existing component class names remain unchanged; board rendering and game state APIs remain unchanged.
+- Tests: added stylesheet assertions for no horizontal overflow, square viewport-relative board sizing, 44px touch targets, and compact/landscape media queries.
+- Risks/assumptions: automated CSS tests verify the intended responsive rules exist, but real-device layout should still be manually reviewed in later QA steps.
+
+Implementation pass:
+- Reworked the stylesheet to be mobile-first.
+- Added viewport-relative spacing, card sizing, and board sizing through CSS custom properties.
+- Ensured the app shell uses full-width constrained layout without horizontal scrolling.
+- Kept the board square with `aspect-ratio` and responsive width limits.
+- Added 44px minimum touch targets for board cells and buttons.
+- Added compact-width and mobile-landscape adjustments.
+
+Verification:
+- `npm test` — passed; 61 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/styles.css`
+- `test/responsiveStyles.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 14 should refine the larger desktop layout.
