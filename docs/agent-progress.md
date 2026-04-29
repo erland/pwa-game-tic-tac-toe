@@ -2,11 +2,11 @@
 
 ## Current status
 
-Workflow initialized. No implementation steps have been completed yet.
+Step 1 completed. The base frontend project and app shell are initialized.
 
 ## Steps
 
-- [ ] Step 1 — Set up base frontend project and app shell.
+- [x] Step 1 — Set up base frontend project and app shell.
 - [ ] Step 2 — Implement game state model and new-game initialization.
 - [ ] Step 3 — Implement win, draw, and active-state detection.
 - [ ] Step 4 — Implement validated human move handling.
@@ -30,4 +30,33 @@ Workflow initialized. No implementation steps have been completed yet.
 
 ## Step log
 
-No steps completed yet.
+### Step 1 — Set up base frontend project and app shell
+
+Completed.
+
+Architecture pass:
+- Added a dependency-free vanilla frontend app structure so later steps can add game logic, UI components, PWA assets, and tests without relying on external scaffolding.
+- Affected files: `package.json`, `index.html`, `src/main.js`, `src/styles.css`, `scripts/build.mjs`, `scripts/dev-server.mjs`.
+- Stable contracts: package scripts `dev`, `build`, `preview`, and `test`; app entry point at `index.html`; application root at `#app`.
+- Tests: no feature tests were added because this step only creates the shell and contains no game logic yet.
+- Risks/assumptions: the project uses a lightweight static app structure instead of a framework to avoid adding dependencies before requirements demand them.
+
+Implementation pass:
+- Created a basic application shell with title, introductory placeholder content, and responsive baseline styling.
+- Added local development, preview, build, and test scripts.
+
+Verification:
+- `npm run build` — passed.
+- `npm test` — passed; no tests are defined yet, so Node reported zero tests.
+
+Changed files:
+- `package.json`
+- `index.html`
+- `src/main.js`
+- `src/styles.css`
+- `scripts/build.mjs`
+- `scripts/dev-server.mjs`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 2 should add the game state model and new-game initialization.
