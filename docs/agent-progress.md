@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 13 completed. Mobile-first responsive styling is implemented and verified.
+Step 14 completed. Desktop layout refinement is implemented and verified.
 
 ## Steps
 
@@ -19,7 +19,7 @@ Step 13 completed. Mobile-first responsive styling is implemented and verified.
 - [x] Step 11 — Add New Game behavior.
 - [x] Step 12 — Add optional score tracking if desired.
 - [x] Step 13 — Implement responsive mobile-first styling.
-- [ ] Step 14 — Refine desktop layout.
+- [x] Step 14 — Refine desktop layout.
 - [ ] Step 15 — Add keyboard accessibility.
 - [ ] Step 16 — Add screen-reader labels and live status announcements.
 - [ ] Step 17 — Add PWA manifest and icons.
@@ -437,3 +437,35 @@ Changed files:
 
 Known follow-ups:
 - Step 14 should refine the larger desktop layout.
+
+
+### Step 14 — Refine desktop layout
+
+Completed.
+
+Architecture pass:
+- Scoped this step to larger-screen layout refinement and stylesheet verification only.
+- Affected files: `src/styles.css`, `test/responsiveStyles.test.js`, `docs/agent-progress.md`.
+- Stable contracts: component markup, game logic, score tracking, and mobile-first rules remain unchanged.
+- Tests: expanded stylesheet assertions for desktop breakpoint behavior, two-column game-card layout, constrained board sizing, and support-panel sizing.
+- Risks/assumptions: automated tests verify desktop CSS rules are present, but visual browser review remains part of later manual QA.
+
+Implementation pass:
+- Added a desktop breakpoint at 900px.
+- Increased the app shell maximum width for larger screens.
+- Refined the hero alignment for desktop.
+- Converted the game card into a balanced two-column layout with the board on the left and status, score, and controls on the right.
+- Constrained board and support panel sizes so the layout does not overstretch on wide screens.
+
+Verification:
+- `npm test` — passed; 63 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/styles.css`
+- `test/responsiveStyles.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 15 should add keyboard accessibility.
+

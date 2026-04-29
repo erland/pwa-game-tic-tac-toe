@@ -26,3 +26,17 @@ test("responsive styling accounts for compact and landscape screens", () => {
   assert.match(css, /@media\s*\(max-width:\s*359px\)/);
   assert.match(css, /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*520px\)/);
 });
+
+
+test("desktop styling uses a balanced two-column game card layout", () => {
+  assert.match(css, /@media\s*\(min-width:\s*900px\)/);
+  assert.match(css, /width:\s*min\(100%,\s*72rem\)/);
+  assert.match(css, /grid-template-columns:\s*minmax\(20rem,\s*var\(--board-size\)\)\s*minmax\(16rem,\s*1fr\)/);
+  assert.match(css, /grid-template-areas:\s*"board header"\s*"board score"\s*"board controls"/s);
+});
+
+test("desktop styling constrains board and support panel sizing", () => {
+  assert.match(css, /--board-size:\s*min\(42vw,\s*28rem\)/);
+  assert.match(css, /\.game-board\s*\{[^}]*width:\s*min\(100%,\s*var\(--board-size\)\)/s);
+  assert.match(css, /\.score-panel,\s*\n\s*\.game-controls\s*\{[^}]*max-width:\s*24rem/s);
+});

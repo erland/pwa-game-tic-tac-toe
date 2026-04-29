@@ -263,6 +263,78 @@ h2 {
   }
 }
 
+@media (min-width: 900px) {
+  :root {
+    --page-padding: 2.5rem;
+    --card-padding: 2.5rem;
+    --board-size: min(42vw, 28rem);
+    --cell-gap: 0.8rem;
+  }
+
+  .app-shell {
+    width: min(100%, 72rem);
+    gap: 2rem;
+  }
+
+  .hero {
+    text-align: left;
+  }
+
+  .hero .lede {
+    max-width: 42rem;
+  }
+
+  .game-card {
+    grid-template-columns: minmax(20rem, var(--board-size)) minmax(16rem, 1fr);
+    grid-template-areas:
+      "board header"
+      "board score"
+      "board controls";
+    align-items: center;
+    justify-items: stretch;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    row-gap: 1.25rem;
+  }
+
+  .game-card__header {
+    grid-area: header;
+    align-self: end;
+    text-align: left;
+  }
+
+  #board-root {
+    grid-area: board;
+  }
+
+  #score-root {
+    grid-area: score;
+    justify-items: stretch;
+  }
+
+  #controls-root {
+    grid-area: controls;
+    justify-items: start;
+  }
+
+  .game-board {
+    width: min(100%, var(--board-size));
+  }
+
+  .score-panel,
+  .game-controls {
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  .score-panel__title {
+    text-align: left;
+  }
+
+  .game-controls {
+    justify-content: flex-start;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #eef2ff;
