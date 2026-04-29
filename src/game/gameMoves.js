@@ -6,6 +6,8 @@ export const MOVE_RESULT = Object.freeze({
   INVALID_CELL: "invalidCell",
   OCCUPIED_CELL: "occupiedCell",
   NOT_HUMAN_TURN: "notHumanTurn",
+  NOT_COMPUTER_TURN: "notComputerTurn",
+  NO_AVAILABLE_CELLS: "noAvailableCells",
   GAME_OVER: "gameOver",
 });
 
@@ -55,6 +57,68 @@ export function applyHumanMove(state, cellIndex) {
 
   return {
     state: withEvaluation(state, board),
+    moveResult: MOVE_RESULT.APPLIED,
+  };
+}
+
+
+export function getAvailableCells(board) {
+  return board
+    .map((cell, index) => (cell === CELL_STATES.EMPTY ? index : null))
+    .filter((index) => index !== null);
+}
+
+export function selectComputerMove(state) {
+  const availableCells = getAvailableCells(state.board);
+
+  if (availableCells.length === 0) {
+    return null;
+  }
+
+  return availableCells[0];
+}
+
+function withComputerEvaluation(state, board) {
+  const result = evaluateGameStatus(board);
+
+  return {
+    ...state,
+    board,
+    status: result.status,
+    winningCells: result.winningCells,
+    currentTurn: result.status === GAME_STATUS.ACTIVE ? PLAYERS.HUMAN : state.currentTurn,
+  };
+}
+
+export function applyComputerMove(state) {
+  if (state.status !== GAME_STATUS.ACTIVE) {
+    return {
+      state,
+      moveResult: MOVE_RESULT.GAME_OVER,
+    };
+  }
+
+  if (state.currentTurn !== PLAYERS.COMPUTER) {
+    return {
+      state,
+      moveResult: MOVE_RESULT.NOT_COMPUTER_TURN,
+    };
+  }
+
+  const cellIndex = selectComputerMove(state);
+
+  if (cellIndex === null) {
+    return {
+      state,
+      moveResult: MOVE_RESULT.NO_AVAILABLE_CELLS,
+    };
+  }
+
+  const board = [...state.board];
+  board[cellIndex] = CELL_STATES.COMPUTER;
+
+  return {
+    state: withComputerEvaluation(state, board),
     moveResult: MOVE_RESULT.APPLIED,
   };
 }

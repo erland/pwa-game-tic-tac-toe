@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 4 completed. Validated human move handling is implemented.
+Step 5 completed. Legal computer move selection and application are implemented.
 
 ## Steps
 
@@ -10,7 +10,7 @@ Step 4 completed. Validated human move handling is implemented.
 - [x] Step 2 — Implement game state model and new-game initialization.
 - [x] Step 3 — Implement win, draw, and active-state detection.
 - [x] Step 4 — Implement validated human move handling.
-- [ ] Step 5 — Implement legal computer move selection.
+- [x] Step 5 — Implement legal computer move selection.
 - [ ] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
 - [ ] Step 7 — Render the 3x3 board UI.
 - [ ] Step 8 — Connect human moves to board interaction.
@@ -149,4 +149,34 @@ Changed files:
 
 Known follow-ups:
 - Step 5 should add legal computer move selection and computer move application.
+
+
+### Step 5 — Implement legal computer move selection
+
+Completed.
+
+Architecture pass:
+- Extended `src/game/gameMoves.js` with computer move helpers so both human and computer move application share the same state and result-evaluation contracts.
+- Affected files: `src/game/gameMoves.js`, `test/computerMove.test.js`, `docs/agent-progress.md`.
+- Stable contracts: board cells continue to use `CELL_STATES`; turns continue to use `PLAYERS`; outcomes continue to use `GAME_STATUS`; move outcomes continue to use `MOVE_RESULT`.
+- Tests: added coverage for available-cell detection, basic move selection, legal computer move application, occupied-cell protection, wrong-turn rejection, game-over rejection, and full-board safety.
+- Risks/assumptions: this step intentionally uses a simple deterministic first-empty-cell selector. The recommended win/block/center/corner/edge strategy is deferred to Step 6.
+
+Implementation pass:
+- Added `getAvailableCells()` to list empty board indexes.
+- Added `selectComputerMove()` to choose a legal empty cell or return `null` when no legal move exists.
+- Added `applyComputerMove()` to validate active game status, computer turn, and available cells.
+- Applied valid computer moves immutably and returned the turn to the human while the game remains active.
+
+Verification:
+- `npm test` — passed; 25 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/game/gameMoves.js`
+- `test/computerMove.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 6 should replace the basic first-empty-cell selector with the recommended deterministic computer strategy: win, block, center, corners, then edges.
 
