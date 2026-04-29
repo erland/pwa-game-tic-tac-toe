@@ -1,4 +1,8 @@
+import { renderGameBoard } from "./components/GameBoard.js";
+import { createNewGameState } from "./game/gameState.js";
+
 const app = document.querySelector("#app");
+const gameState = createNewGameState();
 
 app.innerHTML = `
   <section class="app-shell" aria-labelledby="app-title">
@@ -6,17 +10,18 @@ app.innerHTML = `
       <p class="eyebrow">Progressive Web App</p>
       <h1 id="app-title">Tic Tac Toe</h1>
       <p class="lede">
-        A human-vs-computer Tic Tac Toe game will be implemented here.
+        A human-vs-computer Tic Tac Toe game.
       </p>
     </div>
 
-    <section class="placeholder-card" aria-labelledby="status-title">
-      <h2 id="status-title">Game shell ready</h2>
-      <p>
-        The base frontend project is initialized. Future delivery steps will add
-        the game state model, board UI, computer player, responsive behavior,
-        accessibility, and offline PWA support.
-      </p>
+    <section class="game-card" aria-labelledby="board-title">
+      <div class="game-card__header">
+        <h2 id="board-title">Game board</h2>
+        <p class="game-card__status">Board UI ready</p>
+      </div>
+      <div id="board-root"></div>
     </section>
   </section>
 `;
+
+document.querySelector("#board-root").append(renderGameBoard(gameState));

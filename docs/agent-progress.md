@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 6 completed. Recommended computer strategy is implemented.
+Step 7 completed. The visible 3x3 board UI is rendered.
 
 ## Steps
 
@@ -12,7 +12,7 @@ Step 6 completed. Recommended computer strategy is implemented.
 - [x] Step 4 — Implement validated human move handling.
 - [x] Step 5 — Implement legal computer move selection.
 - [x] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
-- [ ] Step 7 — Render the 3x3 board UI.
+- [x] Step 7 — Render the 3x3 board UI.
 - [ ] Step 8 — Connect human moves to board interaction.
 - [ ] Step 9 — Connect computer responses and complete turn flow.
 - [ ] Step 10 — Add result messages and winning-cell highlights.
@@ -211,3 +211,35 @@ Changed files:
 Known follow-ups:
 - Step 7 should render the 3x3 board UI.
 
+
+
+### Step 7 — Render the 3x3 board UI
+
+Completed.
+
+Architecture pass:
+- Added a small UI component module under `src/components/` so board rendering remains separate from game rules and move logic.
+- Affected files: `src/components/GameBoard.js`, `src/main.js`, `src/styles.css`, `test/gameBoard.test.js`, `docs/agent-progress.md`.
+- Stable contracts: board state still comes from `createNewGameState()`; the board renders exactly nine cells from the existing state model; move handling is intentionally not connected until Step 8.
+- Tests: added focused coverage for visible cell-symbol rendering helpers because the current project has no browser DOM test environment.
+- Risks/assumptions: rendered cells are disabled for now to avoid implementing Step 8 click/tap behavior early.
+
+Implementation pass:
+- Added `renderGameBoard()` and `renderGameCell()` for rendering a visible 3x3 board.
+- Updated the app shell to display the board.
+- Added board and cell styles for a square nine-cell grid.
+- Kept interaction disabled until the next step.
+
+Verification:
+- `npm test` — passed; 33 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/components/GameBoard.js`
+- `src/main.js`
+- `src/styles.css`
+- `test/gameBoard.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 8 should connect human moves to board click/tap interaction and protect occupied cells in the UI.
