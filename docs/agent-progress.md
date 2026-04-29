@@ -2,13 +2,13 @@
 
 ## Current status
 
-Step 2 completed. The game state model and new-game initialization are implemented.
+Step 3 completed. Win, draw, and active-state detection are implemented.
 
 ## Steps
 
 - [x] Step 1 — Set up base frontend project and app shell.
 - [x] Step 2 — Implement game state model and new-game initialization.
-- [ ] Step 3 — Implement win, draw, and active-state detection.
+- [x] Step 3 — Implement win, draw, and active-state detection.
 - [ ] Step 4 — Implement validated human move handling.
 - [ ] Step 5 — Implement legal computer move selection.
 - [ ] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
@@ -89,4 +89,34 @@ Changed files:
 
 Known follow-ups:
 - Step 3 should add win, draw, and active-state detection using this game state model.
+
+
+### Step 3 — Implement win, draw, and active-state detection
+
+Completed.
+
+Architecture pass:
+- Added a focused `src/game/gameRules.js` module so result evaluation stays separate from state initialization and future move handlers.
+- Affected files: `src/game/gameRules.js`, `test/gameRules.test.js`, `docs/agent-progress.md`.
+- Stable contracts: game statuses continue to use `GAME_STATUS`; board cells continue to use `CELL_STATES`; winning cells are returned as board indexes.
+- Tests: added coverage for row wins, column wins, diagonal wins, draw state, and active unfinished games.
+- Risks/assumptions: board shape validation remains outside this step because Step 4 covers validated move handling.
+
+Implementation pass:
+- Added the eight standard Tic Tac Toe winning combinations.
+- Added `findWinningCells()` to return the winning line indexes or an empty array.
+- Added `isDraw()` to detect a full board without a winner.
+- Added `evaluateGameStatus()` to return `active`, `humanWon`, `computerWon`, or `draw` with winning cells.
+
+Verification:
+- `npm test` — passed; 10 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/game/gameRules.js`
+- `test/gameRules.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 4 should add validated human move handling using the result evaluation functions.
 
