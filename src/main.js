@@ -1,27 +1,58 @@
 import { renderGameBoard } from "./components/GameBoard.js";
-import { createNewGameState } from "./game/gameState.js";
+import { applyHumanMove, MOVE_RESULT } from "./game/gameMoves.js";
+import { GAME_STATUS, PLAYERS, createNewGameState } from "./game/gameState.js";
 
 const app = document.querySelector("#app");
-const gameState = createNewGameState();
+let gameState = createNewGameState();
 
-app.innerHTML = `
-  <section class="app-shell" aria-labelledby="app-title">
-    <div class="hero">
-      <p class="eyebrow">Progressive Web App</p>
-      <h1 id="app-title">Tic Tac Toe</h1>
-      <p class="lede">
-        A human-vs-computer Tic Tac Toe game.
-      </p>
-    </div>
+function getStatusMessage(state, lastMoveResult = null) {
+  if (lastMoveResult && lastMoveResult !== MOVE_RESULT.APPLIED) {
+    return "That move is not available.";
+  }
 
-    <section class="game-card" aria-labelledby="board-title">
-      <div class="game-card__header">
-        <h2 id="board-title">Game board</h2>
-        <p class="game-card__status">Board UI ready</p>
+  if (state.status !== GAME_STATUS.ACTIVE) {
+    return "Game complete.";
+  }
+
+  if (state.currentTurn === PLAYERS.HUMAN) {
+    return "Your turn. Select an empty cell.";
+  }
+
+  return "Human move recorded.";
+}
+
+function render(lastMoveResult = null) {
+  app.innerHTML = `
+    <section class="app-shell" aria-labelledby="app-title">
+      <div class="hero">
+        <p class="eyebrow">Progressive Web App</p>
+        <h1 id="app-title">Tic Tac Toe</h1>
+        <p class="lede">
+          A human-vs-computer Tic Tac Toe game.
+        </p>
       </div>
-      <div id="board-root"></div>
-    </section>
-  </section>
-`;
 
-document.querySelector("#board-root").append(renderGameBoard(gameState));
+      <section class="game-card" aria-labelledby="board-title">
+        <div class="game-card__header">
+          <h2 id="board-title">Game board</h2>
+          <p class="game-card__status">${getStatusMessage(gameState, lastMoveResult)}</p>
+        </div>
+        <div id="board-root"></div>
+      </section>
+    </section>
+  `;
+
+  document.querySelector("#board-root").append(
+    renderGameBoard(gameState, {
+      onCellSelect: handleCellSelect,
+    }),
+  );
+}
+
+function handleCellSelect(cellIndex) {
+  const result = applyHumanMove(gameState, cellIndex);
+  gameState = result.state;
+  render(result.moveResult);
+}
+
+render();

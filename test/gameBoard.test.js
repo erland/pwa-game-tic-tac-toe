@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { getCellSymbol } from "../src/components/GameBoard.js";
-import { CELL_STATES, createNewGameState } from "../src/game/gameState.js";
+import { getCellSymbol, isCellInteractive } from "../src/components/GameBoard.js";
+import { CELL_STATES, GAME_STATUS, PLAYERS, createNewGameState } from "../src/game/gameState.js";
 
 test("empty cells render without a visible symbol", () => {
   const state = createNewGameState();
@@ -28,4 +28,32 @@ test("cell symbols respect custom player symbols", () => {
 
   assert.equal(getCellSymbol(CELL_STATES.HUMAN, state), "O");
   assert.equal(getCellSymbol(CELL_STATES.COMPUTER, state), "X");
+});
+
+test("empty cells are interactive during the human turn", () => {
+  const state = createNewGameState();
+
+  assert.equal(isCellInteractive(state, 0), true);
+});
+
+test("occupied cells are not interactive", () => {
+  const state = createNewGameState();
+  state.board[0] = CELL_STATES.HUMAN;
+
+  assert.equal(isCellInteractive(state, 0), false);
+});
+
+test("cells are not interactive outside the human turn", () => {
+  const state = createNewGameState({ startingPlayer: PLAYERS.COMPUTER });
+
+  assert.equal(isCellInteractive(state, 0), false);
+});
+
+test("cells are not interactive after the game is complete", () => {
+  const state = {
+    ...createNewGameState(),
+    status: GAME_STATUS.HUMAN_WON,
+  };
+
+  assert.equal(isCellInteractive(state, 0), false);
 });

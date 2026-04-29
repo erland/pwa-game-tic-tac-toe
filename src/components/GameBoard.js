@@ -1,4 +1,4 @@
-import { CELL_STATES, BOARD_SIZE } from "../game/gameState.js";
+import { BOARD_SIZE, CELL_STATES, GAME_STATUS, PLAYERS } from "../game/gameState.js";
 
 function getCellLabel(cellState, index, state) {
   const row = Math.floor(index / 3) + 1;
@@ -27,7 +27,15 @@ export function getCellSymbol(cellState, state) {
   return "";
 }
 
-export function renderGameCell(state, index) {
+export function isCellInteractive(state, index) {
+  return (
+    state.status === GAME_STATUS.ACTIVE &&
+    state.currentTurn === PLAYERS.HUMAN &&
+    state.board[index] === CELL_STATES.EMPTY
+  );
+}
+
+export function renderGameCell(state, index, options = {}) {
   const cellState = state.board[index];
   const cell = document.createElement("button");
   cell.className = "game-cell";
@@ -35,13 +43,19 @@ export function renderGameCell(state, index) {
   cell.dataset.cellIndex = String(index);
   cell.dataset.cellState = cellState;
   cell.setAttribute("aria-label", getCellLabel(cellState, index, state));
-  cell.disabled = true;
+  cell.disabled = !isCellInteractive(state, index);
   cell.textContent = getCellSymbol(cellState, state);
+
+  if (isCellInteractive(state, index) && typeof options.onCellSelect === "function") {
+    cell.addEventListener("click", () => {
+      options.onCellSelect(index);
+    });
+  }
 
   return cell;
 }
 
-export function renderGameBoard(state) {
+export function renderGameBoard(state, options = {}) {
   if (!state || !Array.isArray(state.board) || state.board.length !== BOARD_SIZE) {
     throw new Error(`Game board must contain exactly ${BOARD_SIZE} cells.`);
   }
@@ -52,7 +66,7 @@ export function renderGameBoard(state) {
   board.setAttribute("aria-label", "Tic Tac Toe board");
 
   state.board.forEach((_, index) => {
-    board.append(renderGameCell(state, index));
+    board.append(renderGameCell(state, index, options));
   });
 
   return board;

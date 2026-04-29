@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 7 completed. The visible 3x3 board UI is rendered.
+Step 8 completed. Human click/tap interaction is connected to the board.
 
 ## Steps
 
@@ -13,7 +13,7 @@ Step 7 completed. The visible 3x3 board UI is rendered.
 - [x] Step 5 — Implement legal computer move selection.
 - [x] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
 - [x] Step 7 — Render the 3x3 board UI.
-- [ ] Step 8 — Connect human moves to board interaction.
+- [x] Step 8 — Connect human moves to board interaction.
 - [ ] Step 9 — Connect computer responses and complete turn flow.
 - [ ] Step 10 — Add result messages and winning-cell highlights.
 - [ ] Step 11 — Add New Game behavior.
@@ -243,3 +243,34 @@ Changed files:
 
 Known follow-ups:
 - Step 8 should connect human moves to board click/tap interaction and protect occupied cells in the UI.
+
+
+### Step 8 — Connect human moves to board interaction
+
+Completed.
+
+Architecture pass:
+- Connected the rendered board to the existing `applyHumanMove()` logic without adding computer responses or result-specific messaging from later steps.
+- Affected files: `src/components/GameBoard.js`, `src/main.js`, `test/gameBoard.test.js`, `docs/agent-progress.md`.
+- Stable contracts: `renderGameBoard(state)` still validates a nine-cell board and renders one button per cell; `applyHumanMove()` remains the single source for human move validation.
+- Tests: expanded board component tests around whether cells should be interactive.
+- Risks/assumptions: because Step 9 is not implemented yet, after one valid human move the UI correctly waits with the turn assigned to the computer and does not automatically respond.
+
+Implementation pass:
+- Added `isCellInteractive()` so only empty cells during an active human turn are enabled.
+- Added optional board cell click handling through `renderGameBoard(state, { onCellSelect })`.
+- Updated the app shell to maintain mutable game state, apply a human move on cell selection, and re-render the board.
+- Disabled occupied cells, computer-turn cells, and completed-game cells in the UI.
+
+Verification:
+- `npm test` — passed; 37 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/components/GameBoard.js`
+- `src/main.js`
+- `test/gameBoard.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 9 should connect computer responses and complete the human-computer turn flow.
