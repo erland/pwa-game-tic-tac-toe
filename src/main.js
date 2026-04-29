@@ -1,14 +1,18 @@
 import { renderGameBoard } from "./components/GameBoard.js";
 import { renderGameControls } from "./components/GameControls.js";
 import { getStatusMessage } from "./components/GameStatus.js";
+import { renderScorePanel } from "./components/ScorePanel.js";
 import { applyHumanMove, MOVE_RESULT } from "./game/gameMoves.js";
 import { createNewGameState, resetGameState } from "./game/gameState.js";
+import { createInitialScore, updateScoreForCompletedGame } from "./game/gameScore.js";
 import { completeComputerTurn, isComputerTurnPending } from "./game/turnFlow.js";
 
 const app = document.querySelector("#app");
 let gameState = createNewGameState();
 let computerMoveTimer = null;
 let lastMoveResult = null;
+let score = createInitialScore();
+let hasRecordedCurrentGameResult = false;
 
 function clearPendingComputerMove() {
   if (computerMoveTimer !== null) {
@@ -17,6 +21,20 @@ function clearPendingComputerMove() {
   }
 }
 
+
+
+function recordCompletedGameIfNeeded() {
+  if (hasRecordedCurrentGameResult) {
+    return;
+  }
+
+  const nextScore = updateScoreForCompletedGame(score, gameState);
+
+  if (nextScore !== score) {
+    score = nextScore;
+    hasRecordedCurrentGameResult = true;
+  }
+}
 
 function render() {
   app.innerHTML = `
@@ -35,6 +53,7 @@ function render() {
           <p class="game-card__status">${getStatusMessage(gameState, lastMoveResult)}</p>
         </div>
         <div id="board-root"></div>
+        <div id="score-root"></div>
         <div id="controls-root"></div>
       </section>
     </section>
@@ -45,6 +64,8 @@ function render() {
       onCellSelect: handleCellSelect,
     }),
   );
+
+  document.querySelector("#score-root").append(renderScorePanel(score));
 
   document.querySelector("#controls-root").append(
     renderGameControls({
@@ -68,6 +89,7 @@ function scheduleComputerMove() {
     const result = completeComputerTurn(gameState);
     gameState = result.state;
     lastMoveResult = result.moveResult;
+    recordCompletedGameIfNeeded();
     render();
   }, 250);
 }
@@ -76,6 +98,7 @@ function handleCellSelect(cellIndex) {
   const result = applyHumanMove(gameState, cellIndex);
   gameState = result.state;
   lastMoveResult = result.moveResult;
+  recordCompletedGameIfNeeded();
   render();
 
   if (result.moveResult === MOVE_RESULT.APPLIED) {
@@ -88,6 +111,7 @@ function handleNewGame() {
   clearPendingComputerMove();
   gameState = resetGameState(gameState);
   lastMoveResult = null;
+  hasRecordedCurrentGameResult = false;
   render();
   scheduleComputerMove();
 }

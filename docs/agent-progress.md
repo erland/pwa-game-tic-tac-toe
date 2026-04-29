@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 11 completed. New Game behavior is available and verified.
+Step 12 completed. Optional score tracking is available and verified.
 
 ## Steps
 
@@ -17,7 +17,7 @@ Step 11 completed. New Game behavior is available and verified.
 - [x] Step 9 — Connect computer responses and complete turn flow.
 - [x] Step 10 — Add result messages and winning-cell highlights.
 - [x] Step 11 — Add New Game behavior.
-- [ ] Step 12 — Add optional score tracking if desired.
+- [x] Step 12 — Add optional score tracking if desired.
 - [ ] Step 13 — Implement responsive mobile-first styling.
 - [ ] Step 14 — Refine desktop layout.
 - [ ] Step 15 — Add keyboard accessibility.
@@ -370,3 +370,38 @@ Changed files:
 
 Known follow-ups:
 - Step 12 can add optional score tracking if desired.
+
+
+### Step 12 — Add optional score tracking if desired
+
+Completed.
+
+Architecture pass:
+- Added score tracking as a small independent game module so result counting remains separate from board rules, move handling, and rendering.
+- Added a score panel component rendered by the main app after the board.
+- Affected files: `src/game/gameScore.js`, `src/components/ScorePanel.js`, `src/main.js`, `src/styles.css`, `test/gameScore.test.js`, `test/scorePanel.test.js`.
+- Stable contracts: existing game state fields, move handlers, board rendering, result detection, New Game reset behavior, and package scripts.
+- Tests: added unit coverage for score initialization, result-to-score mapping, active-game no-op behavior, and score panel rendering.
+- Risks/assumptions: score is session-only and in-memory, matching the functional specification's optional recommended behavior; it is not persisted yet.
+
+Implementation pass:
+- Added session score state with human wins, computer wins, and draws.
+- Updated the score once when a game reaches a terminal result.
+- Preserved score across New Game resets.
+- Added a visible score panel with accessible section labeling.
+
+Verification:
+- `npm test` — passed; 57 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/game/gameScore.js`
+- `src/components/ScorePanel.js`
+- `src/main.js`
+- `src/styles.css`
+- `test/gameScore.test.js`
+- `test/scorePanel.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 13 should implement responsive mobile-first styling.
