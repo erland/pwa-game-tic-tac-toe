@@ -2,14 +2,14 @@
 
 ## Current status
 
-Step 3 completed. Win, draw, and active-state detection are implemented.
+Step 4 completed. Validated human move handling is implemented.
 
 ## Steps
 
 - [x] Step 1 — Set up base frontend project and app shell.
 - [x] Step 2 — Implement game state model and new-game initialization.
 - [x] Step 3 — Implement win, draw, and active-state detection.
-- [ ] Step 4 — Implement validated human move handling.
+- [x] Step 4 — Implement validated human move handling.
 - [ ] Step 5 — Implement legal computer move selection.
 - [ ] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
 - [ ] Step 7 — Render the 3x3 board UI.
@@ -119,4 +119,34 @@ Changed files:
 
 Known follow-ups:
 - Step 4 should add validated human move handling using the result evaluation functions.
+
+
+### Step 4 — Implement validated human move handling
+
+Completed.
+
+Architecture pass:
+- Added a focused `src/game/gameMoves.js` module for move application so move validation stays separate from state initialization and result evaluation.
+- Affected files: `src/game/gameMoves.js`, `test/humanMove.test.js`, `docs/agent-progress.md`.
+- Stable contracts: board cells continue to use `CELL_STATES`; turns continue to use `PLAYERS`; game outcomes continue to use `GAME_STATUS`; result evaluation remains delegated to `evaluateGameStatus()`.
+- Tests: added coverage for valid human moves, invalid indexes, occupied-cell protection, non-human turn rejection, game-over rejection, human win detection, and draw detection.
+- Risks/assumptions: computer move handling is intentionally deferred to Step 5.
+
+Implementation pass:
+- Added `MOVE_RESULT` constants for applied and rejected human moves.
+- Added `applyHumanMove()` to validate indexes, active game status, human turn, and empty target cells.
+- Applied valid moves immutably by creating a new board array.
+- Evaluated status after valid human moves and passed the turn to the computer only while the game remains active.
+
+Verification:
+- `npm test` — passed; 17 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/game/gameMoves.js`
+- `test/humanMove.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 5 should add legal computer move selection and computer move application.
 
