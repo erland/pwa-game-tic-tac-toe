@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 15 completed. Keyboard accessibility is implemented and verified.
+Step 17 completed. PWA manifest and icons are implemented and verified.
 
 ## Steps
 
@@ -22,7 +22,7 @@ Step 15 completed. Keyboard accessibility is implemented and verified.
 - [x] Step 14 — Refine desktop layout.
 - [x] Step 15 — Add keyboard accessibility.
 - [x] Step 16 — Add screen-reader labels and live status announcements.
-- [ ] Step 17 — Add PWA manifest and icons.
+- [x] Step 17 — Add PWA manifest and icons.
 - [ ] Step 18 — Add service worker registration and offline caching.
 - [ ] Step 19 — Add automated tests for game logic and computer strategy.
 - [ ] Step 20 — Add UI interaction tests or documented manual QA.
@@ -556,4 +556,38 @@ Verification:
 
 Known follow-ups:
 - Step 17 should add the PWA manifest and icons.
+
+### Step 17 — Add PWA manifest and icons
+
+Completed.
+
+Architecture pass:
+- Added install metadata under `public/` so PWA assets can be served as static files without coupling them to game logic.
+- Affected files: `public/manifest.webmanifest`, `public/icons/`, `index.html`, `scripts/build.mjs`, `test/pwaManifest.test.js`.
+- Stable contracts: app entry remains `index.html`; package scripts remain unchanged; service worker and offline caching are intentionally deferred to Step 18.
+- Tests: added manifest/icon/link verification to ensure required install metadata exists and is linked from the HTML entry point.
+- Risks/assumptions: SVG icons are used for lightweight scalable app icons; real platform install behavior still depends on Step 18 service worker work and later browser QA.
+
+Implementation pass:
+- Added a web app manifest with name, short name, description, start URL, scope, standalone display mode, theme color, background color, and app icons.
+- Added 192x192, 512x512, and maskable SVG app icons.
+- Linked the manifest, theme color, favicon, and Apple touch icon from `index.html`.
+- Updated the build script to copy `public/` assets into `dist/`.
+
+Verification:
+- `npm test` — passed; 71 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `public/manifest.webmanifest`
+- `public/icons/icon-192.svg`
+- `public/icons/icon-512.svg`
+- `public/icons/icon-maskable.svg`
+- `index.html`
+- `scripts/build.mjs`
+- `test/pwaManifest.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 18 should add service worker registration and offline caching.
 

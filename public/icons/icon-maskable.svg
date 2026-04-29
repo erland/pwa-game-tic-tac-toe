@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Tic Tac Toe app icon</title>
+  <desc id="desc">A rounded square Tic Tac Toe board with X and O symbols.</desc>
+  <rect width="512" height="512" rx="92" fill="#0f172a"/>
+  <rect x="81" y="81" width="350" height="350" rx="40" fill="#f8fafc"/>
+  <g stroke="#0f172a" stroke-width="17" stroke-linecap="round">
+    <line x1="194.6" y1="81" x2="194.6" y2="431"/>
+    <line x1="317.4" y1="81" x2="317.4" y2="431"/>
+    <line x1="81" y1="194.6" x2="431" y2="194.6"/>
+    <line x1="81" y1="317.4" x2="431" y2="317.4"/>
+  </g>
+  <g fill="none" stroke="#2563eb" stroke-width="20" stroke-linecap="round">
+    <line x1="87.0" y1="87.0" x2="153.6" y2="153.6"/>
+    <line x1="153.6" y1="87.0" x2="87.0" y2="153.6"/>
+    <line x1="358.4" y1="358.4" x2="425.0" y2="425.0"/>
+    <line x1="425.0" y1="358.4" x2="358.4" y2="425.0"/>
+  </g>
+  <g fill="none" stroke="#dc2626" stroke-width="20">
+    <circle cx="256.0" cy="256.0" r="41.0"/>
+    <circle cx="384.0" cy="128.0" r="41.0"/>
+  </g>
+</svg>
