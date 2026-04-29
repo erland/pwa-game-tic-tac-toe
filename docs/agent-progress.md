@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 18 completed. Service worker registration and offline caching are implemented and verified.
+Step 19 completed. Automated tests for game logic and computer strategy are expanded and verified.
 
 ## Steps
 
@@ -24,7 +24,7 @@ Step 18 completed. Service worker registration and offline caching are implement
 - [x] Step 16 — Add screen-reader labels and live status announcements.
 - [x] Step 17 — Add PWA manifest and icons.
 - [x] Step 18 — Add service worker registration and offline caching.
-- [ ] Step 19 — Add automated tests for game logic and computer strategy.
+- [x] Step 19 — Add automated tests for game logic and computer strategy.
 - [ ] Step 20 — Add UI interaction tests or documented manual QA.
 - [ ] Step 21 — Run final production build and PWA/offline verification.
 
@@ -643,3 +643,33 @@ Verification:
 Known follow-ups:
 - Step 19 should review and complete automated tests for game logic and computer strategy.
 - Real browser offline behavior and PWA install verification remain scheduled for Step 21.
+
+### Step 19 — Add automated tests for game logic and computer strategy
+
+Completed.
+
+Architecture pass:
+- Expanded automated regression coverage without changing application behavior.
+- Affected files: `test/gameLogicRegression.test.js`, `docs/agent-progress.md`.
+- Stable contracts: existing game state shape, move result values, turn transitions, board immutability, and deterministic computer strategy order.
+- Tests: added targeted game-logic and computer-strategy regression tests that complement the existing unit tests.
+- Risks/assumptions: this step is test-only by design; UI interaction and manual QA remain deferred to Step 20.
+
+Implementation pass:
+- Added coverage proving the computer selects winning moves for every winning combination.
+- Added coverage proving the computer blocks immediate human wins for every winning combination.
+- Added coverage for strategy priority when both a computer win and human threat are present.
+- Added coverage for final-cell computer draw detection.
+- Added coverage for state immutability and a combined legal human/computer move sequence.
+
+Verification:
+- `npm test` — passed; 82 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `test/gameLogicRegression.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 20 should add UI interaction tests or documented manual QA.
+
