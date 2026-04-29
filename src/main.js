@@ -1,6 +1,6 @@
 import { renderGameBoard } from "./components/GameBoard.js";
 import { renderGameControls } from "./components/GameControls.js";
-import { getStatusMessage } from "./components/GameStatus.js";
+import { renderGameStatus } from "./components/GameStatus.js";
 import { renderScorePanel } from "./components/ScorePanel.js";
 import { applyHumanMove, MOVE_RESULT } from "./game/gameMoves.js";
 import { createNewGameState, resetGameState } from "./game/gameState.js";
@@ -50,7 +50,7 @@ function render() {
       <section class="game-card" aria-labelledby="board-title">
         <div class="game-card__header">
           <h2 id="board-title">Game board</h2>
-          <p class="game-card__status">${getStatusMessage(gameState, lastMoveResult)}</p>
+          <div id="status-root"></div>
         </div>
         <div id="board-root"></div>
         <div id="score-root"></div>
@@ -58,6 +58,8 @@ function render() {
       </section>
     </section>
   `;
+
+  document.querySelector("#status-root").append(renderGameStatus(gameState, lastMoveResult));
 
   document.querySelector("#board-root").append(
     renderGameBoard(gameState, {

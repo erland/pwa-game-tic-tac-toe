@@ -57,19 +57,20 @@ function handleCellKeyDown(event, index) {
   }
 }
 
-function getCellLabel(cellState, index, state) {
+export function getCellLabel(cellState, index, state) {
   const row = Math.floor(index / 3) + 1;
   const column = (index % 3) + 1;
+  const winningSuffix = isWinningCell(state, index) ? ", winning cell" : "";
 
   if (cellState === CELL_STATES.HUMAN) {
-    return `Row ${row}, column ${column}, ${state.humanSymbol}`;
+    return `Row ${row}, column ${column}, ${state.humanSymbol}${winningSuffix}`;
   }
 
   if (cellState === CELL_STATES.COMPUTER) {
-    return `Row ${row}, column ${column}, ${state.computerSymbol}`;
+    return `Row ${row}, column ${column}, ${state.computerSymbol}${winningSuffix}`;
   }
 
-  return `Row ${row}, column ${column}, empty`;
+  return `Row ${row}, column ${column}, empty${winningSuffix}`;
 }
 
 export function isWinningCell(state, index) {
@@ -107,13 +108,19 @@ export function renderGameCell(state, index, options = {}) {
   cell.type = "button";
   cell.dataset.cellIndex = String(index);
   cell.dataset.cellState = cellState;
+  cell.setAttribute("role", "gridcell");
   cell.setAttribute("aria-label", getCellLabel(cellState, index, state));
+  cell.setAttribute("aria-rowindex", String(Math.floor(index / 3) + 1));
+  cell.setAttribute("aria-colindex", String((index % 3) + 1));
   cell.setAttribute("aria-keyshortcuts", "Enter Space ArrowUp ArrowRight ArrowDown ArrowLeft Home End");
 
   if (isWinningCell(state, index)) {
     cell.setAttribute("aria-current", "true");
   }
-  cell.disabled = !isCellInteractive(state, index);
+
+  const interactive = isCellInteractive(state, index);
+  cell.disabled = !interactive;
+  cell.setAttribute("aria-disabled", String(!interactive));
   cell.textContent = getCellSymbol(cellState, state);
 
   cell.addEventListener("keydown", (event) => {
@@ -138,6 +145,9 @@ export function renderGameBoard(state, options = {}) {
   board.className = "game-board";
   board.setAttribute("role", "grid");
   board.setAttribute("aria-label", "Tic Tac Toe board");
+  board.setAttribute("aria-describedby", "game-status");
+  board.setAttribute("aria-rowcount", "3");
+  board.setAttribute("aria-colcount", "3");
 
   state.board.forEach((_, index) => {
     board.append(renderGameCell(state, index, options));

@@ -21,3 +21,15 @@ export function getStatusMessage(state, lastMoveResult = null) {
       return "Game status unavailable.";
   }
 }
+
+export function renderGameStatus(state, lastMoveResult = null) {
+  const status = document.createElement("p");
+  status.className = "game-card__status";
+  status.id = "game-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
+  status.textContent = getStatusMessage(state, lastMoveResult);
+
+  return status;
+}

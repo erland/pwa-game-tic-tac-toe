@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   KEYBOARD_NAVIGATION_KEYS,
   getCellClassName,
+  getCellLabel,
   getCellSymbol,
   getKeyboardNavigationTargetIndex,
   isCellInteractive,
@@ -80,6 +81,30 @@ test("winning cells are identifiable and receive a winning class", () => {
 });
 
 
+
+test("cell labels include row, column, symbol, and winning-cell context", () => {
+  const state = {
+    ...createNewGameState(),
+    board: [
+      CELL_STATES.HUMAN,
+      CELL_STATES.COMPUTER,
+      CELL_STATES.EMPTY,
+      CELL_STATES.EMPTY,
+      CELL_STATES.EMPTY,
+      CELL_STATES.EMPTY,
+      CELL_STATES.EMPTY,
+      CELL_STATES.EMPTY,
+      CELL_STATES.EMPTY,
+    ],
+    winningCells: [0, 1, 2],
+  };
+
+  assert.equal(getCellLabel(CELL_STATES.HUMAN, 0, state), "Row 1, column 1, X, winning cell");
+  assert.equal(getCellLabel(CELL_STATES.COMPUTER, 1, state), "Row 1, column 2, O, winning cell");
+  assert.equal(getCellLabel(CELL_STATES.EMPTY, 4, state), "Row 2, column 2, empty");
+});
+
+
 function createDocumentStub() {
   return {
     createElement(tagName) {
@@ -133,6 +158,32 @@ test("rendered cells expose keyboard shortcuts for selection and grid navigation
       "Home",
       "End",
     ]);
+  } finally {
+    globalThis.document = originalDocument;
+  }
+});
+
+
+test("rendered cells expose gridcell semantics and disabled state to assistive technology", () => {
+  const originalDocument = globalThis.document;
+  globalThis.document = createDocumentStub();
+
+  try {
+    const state = createNewGameState();
+    state.board[0] = CELL_STATES.HUMAN;
+
+    const occupiedCell = renderGameCell(state, 0);
+    const emptyCell = renderGameCell(state, 1);
+
+    assert.equal(occupiedCell.attributes.role, "gridcell");
+    assert.equal(occupiedCell.attributes["aria-rowindex"], "1");
+    assert.equal(occupiedCell.attributes["aria-colindex"], "1");
+    assert.equal(occupiedCell.attributes["aria-disabled"], "true");
+    assert.equal(occupiedCell.attributes["aria-label"], "Row 1, column 1, X");
+
+    assert.equal(emptyCell.attributes.role, "gridcell");
+    assert.equal(emptyCell.attributes["aria-disabled"], "false");
+    assert.equal(emptyCell.attributes["aria-label"], "Row 1, column 2, empty");
   } finally {
     globalThis.document = originalDocument;
   }

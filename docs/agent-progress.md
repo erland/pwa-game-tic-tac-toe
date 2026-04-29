@@ -21,7 +21,7 @@ Step 15 completed. Keyboard accessibility is implemented and verified.
 - [x] Step 13 — Implement responsive mobile-first styling.
 - [x] Step 14 — Refine desktop layout.
 - [x] Step 15 — Add keyboard accessibility.
-- [ ] Step 16 — Add screen-reader labels and live status announcements.
+- [x] Step 16 — Add screen-reader labels and live status announcements.
 - [ ] Step 17 — Add PWA manifest and icons.
 - [ ] Step 18 — Add service worker registration and offline caching.
 - [ ] Step 19 — Add automated tests for game logic and computer strategy.
@@ -511,3 +511,49 @@ Verification:
 
 Known follow-ups:
 - Step 16 should add screen-reader labels and live status announcements.
+
+### Step 16 — Add screen-reader labels and live status announcements
+
+Completed.
+
+Architecture pass:
+- Affected files: `src/components/GameBoard.js`, `src/components/GameStatus.js`, `src/main.js`, `test/gameBoard.test.js`, `test/gameStatus.test.js`.
+- Stable contracts: board rendering still uses `renderGameBoard(state, options)`, cell selection still uses `onCellSelect(index)`, and status text still comes from `getStatusMessage(state, lastMoveResult)`.
+- Tests: expanded board and status component tests for screen-reader labels, grid semantics, disabled states, and live status announcement attributes.
+- Risks: status rendering should remain safe and should not change game flow; board accessibility metadata should not change click/tap or keyboard behavior.
+
+Implementation pass:
+- Added `renderGameStatus()` to render the status text as a polite, atomic live region.
+- Updated the app shell to render status through DOM text content instead of interpolating the message into HTML.
+- Exported and expanded cell-label generation for row, column, symbol, empty-state, and winning-cell context.
+- Added gridcell semantics, row/column indexes, disabled-state metadata, and board/status association for assistive technologies.
+
+Test pass:
+- Added tests for screen-reader cell labels.
+- Added tests for rendered gridcell semantics and `aria-disabled` state.
+- Added tests for status live-region attributes.
+
+Review pass:
+- Scope remained limited to Step 16 screen-reader labeling and live status announcements.
+- Keyboard navigation behavior from Step 15 was preserved.
+- PWA manifest and service worker work were not added.
+
+Documentation pass:
+- Marked Step 16 complete.
+- Recorded changed files, verification status, and follow-up items.
+
+Changed files:
+- `src/components/GameBoard.js`
+- `src/components/GameStatus.js`
+- `src/main.js`
+- `test/gameBoard.test.js`
+- `test/gameStatus.test.js`
+- `docs/agent-progress.md`
+
+Verification:
+- `npm test` — passed, 68 tests passed.
+- `npm run build` — passed.
+
+Known follow-ups:
+- Step 17 should add the PWA manifest and icons.
+
