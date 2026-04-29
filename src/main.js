@@ -6,6 +6,7 @@ import { applyHumanMove, MOVE_RESULT } from "./game/gameMoves.js";
 import { createNewGameState, resetGameState } from "./game/gameState.js";
 import { createInitialScore, updateScoreForCompletedGame } from "./game/gameScore.js";
 import { completeComputerTurn, isComputerTurnPending } from "./game/turnFlow.js";
+import { registerServiceWorker } from "./pwa/serviceWorkerRegistration.js";
 
 const app = document.querySelector("#app");
 let gameState = createNewGameState();
@@ -120,3 +121,4 @@ function handleNewGame() {
 
 render();
 scheduleComputerMove();
+registerServiceWorker();

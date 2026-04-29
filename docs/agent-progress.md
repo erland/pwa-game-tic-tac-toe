@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 17 completed. PWA manifest and icons are implemented and verified.
+Step 18 completed. Service worker registration and offline caching are implemented and verified.
 
 ## Steps
 
@@ -23,7 +23,7 @@ Step 17 completed. PWA manifest and icons are implemented and verified.
 - [x] Step 15 — Add keyboard accessibility.
 - [x] Step 16 — Add screen-reader labels and live status announcements.
 - [x] Step 17 — Add PWA manifest and icons.
-- [ ] Step 18 — Add service worker registration and offline caching.
+- [x] Step 18 — Add service worker registration and offline caching.
 - [ ] Step 19 — Add automated tests for game logic and computer strategy.
 - [ ] Step 20 — Add UI interaction tests or documented manual QA.
 - [ ] Step 21 — Run final production build and PWA/offline verification.
@@ -591,3 +591,55 @@ Changed files:
 Known follow-ups:
 - Step 18 should add service worker registration and offline caching.
 
+
+
+### Step 18 — Add service worker registration and offline caching
+
+Completed.
+
+Architecture pass:
+- Added a small PWA module under `src/pwa/` to keep browser service worker registration separate from game logic and rendering.
+- Added the service worker as a static public asset so it is available at `/service-worker.js` in development and production builds.
+- Affected files: `src/pwa/serviceWorkerRegistration.js`, `public/service-worker.js`, `src/main.js`, `test/serviceWorker.test.js`, `docs/agent-progress.md`.
+- Stable contracts: existing game state, move handling, UI components, manifest links, and package scripts remain unchanged.
+- Tests: added static and module tests for service worker asset caching, offline navigation fallback, same-origin GET request caching, feature detection, and registration wiring.
+- Risks/assumptions: browser-level offline behavior still needs later manual PWA QA in Step 21; this step verifies the implementation contract and build output.
+
+Implementation pass:
+- Added service worker registration after app startup.
+- Added feature detection so unsupported browsers continue to run normally.
+- Added a service worker that precaches the application shell, JavaScript, CSS, manifest, and app icons.
+- Added navigation fallback to cached `index.html` for offline reloads after an initial successful visit.
+- Added runtime caching for same-origin GET assets.
+- Added cache cleanup during activation.
+
+Test pass:
+- Added tests confirming required shell assets are precached.
+- Added tests confirming offline navigation fallback behavior exists.
+- Added tests confirming same-origin GET asset requests use cache-first behavior.
+- Added tests confirming registration succeeds in supported environments and safely no-ops in unsupported environments.
+- Added tests confirming the main app calls service worker registration.
+
+Review pass:
+- Scope remained limited to Step 18 service worker registration and offline caching.
+- No new game logic, UI interaction tests, or final PWA/manual QA work was added.
+- Existing tests and build behavior were preserved.
+
+Documentation pass:
+- Marked Step 18 complete.
+- Recorded changed files, verification status, and follow-up items.
+
+Changed files:
+- `public/service-worker.js`
+- `src/pwa/serviceWorkerRegistration.js`
+- `src/main.js`
+- `test/serviceWorker.test.js`
+- `docs/agent-progress.md`
+
+Verification:
+- `npm test` — passed, 76 tests passed.
+- `npm run build` — passed.
+
+Known follow-ups:
+- Step 19 should review and complete automated tests for game logic and computer strategy.
+- Real browser offline behavior and PWA install verification remain scheduled for Step 21.
