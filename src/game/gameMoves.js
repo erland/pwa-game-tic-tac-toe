@@ -1,5 +1,5 @@
 import { CELL_STATES, GAME_STATUS, PLAYERS, isValidCellIndex } from "./gameState.js";
-import { evaluateGameStatus } from "./gameRules.js";
+import { evaluateGameStatus, WINNING_COMBINATIONS } from "./gameRules.js";
 
 export const MOVE_RESULT = Object.freeze({
   APPLIED: "applied",
@@ -68,6 +68,24 @@ export function getAvailableCells(board) {
     .filter((index) => index !== null);
 }
 
+function findCompletingMove(board, cellState) {
+  for (const combination of WINNING_COMBINATIONS) {
+    const cells = combination.map((index) => board[index]);
+    const matchingCells = cells.filter((cell) => cell === cellState);
+    const emptyCells = combination.filter((index) => board[index] === CELL_STATES.EMPTY);
+
+    if (matchingCells.length === 2 && emptyCells.length === 1) {
+      return emptyCells[0];
+    }
+  }
+
+  return null;
+}
+
+function firstAvailablePreferredCell(availableCells, preferredCells) {
+  return preferredCells.find((cellIndex) => availableCells.includes(cellIndex)) ?? null;
+}
+
 export function selectComputerMove(state) {
   const availableCells = getAvailableCells(state.board);
 
@@ -75,7 +93,31 @@ export function selectComputerMove(state) {
     return null;
   }
 
-  return availableCells[0];
+  const winningMove = findCompletingMove(state.board, CELL_STATES.COMPUTER);
+
+  if (winningMove !== null) {
+    return winningMove;
+  }
+
+  const blockingMove = findCompletingMove(state.board, CELL_STATES.HUMAN);
+
+  if (blockingMove !== null) {
+    return blockingMove;
+  }
+
+  const centerMove = firstAvailablePreferredCell(availableCells, [4]);
+
+  if (centerMove !== null) {
+    return centerMove;
+  }
+
+  const cornerMove = firstAvailablePreferredCell(availableCells, [0, 2, 6, 8]);
+
+  if (cornerMove !== null) {
+    return cornerMove;
+  }
+
+  return firstAvailablePreferredCell(availableCells, [1, 3, 5, 7]);
 }
 
 function withComputerEvaluation(state, board) {

@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 5 completed. Legal computer move selection and application are implemented.
+Step 6 completed. Recommended computer strategy is implemented.
 
 ## Steps
 
@@ -11,7 +11,7 @@ Step 5 completed. Legal computer move selection and application are implemented.
 - [x] Step 3 — Implement win, draw, and active-state detection.
 - [x] Step 4 — Implement validated human move handling.
 - [x] Step 5 — Implement legal computer move selection.
-- [ ] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
+- [x] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
 - [ ] Step 7 — Render the 3x3 board UI.
 - [ ] Step 8 — Connect human moves to board interaction.
 - [ ] Step 9 — Connect computer responses and complete turn flow.
@@ -179,4 +179,35 @@ Changed files:
 
 Known follow-ups:
 - Step 6 should replace the basic first-empty-cell selector with the recommended deterministic computer strategy: win, block, center, corners, then edges.
+
+
+
+### Step 6 — Add recommended computer strategy: win, block, center, corners, edges
+
+Completed.
+
+Architecture pass:
+- Extended the existing computer move selector in `src/game/gameMoves.js` rather than adding a separate strategy module, keeping move selection and computer move application behind the existing `selectComputerMove()` and `applyComputerMove()` contracts.
+- Affected files: `src/game/gameMoves.js`, `test/computerMove.test.js`, `docs/agent-progress.md`.
+- Stable contracts: `selectComputerMove()` still returns a board index or `null`; `applyComputerMove()` still returns `{ state, moveResult }`; legal move and game-over validation behavior is unchanged.
+- Tests: updated and expanded computer move tests to cover the recommended deterministic strategy.
+- Risks/assumptions: when multiple equally preferred cells are available, the strategy chooses the first cell in a fixed priority order to keep behavior deterministic and testable.
+
+Implementation pass:
+- Added a completing-move helper that scans winning combinations.
+- Updated `selectComputerMove()` to choose in this order: computer winning move, human blocking move, center, corners, then edges.
+- Preserved full-board handling by returning `null` when no legal cell is available.
+- Kept `applyComputerMove()` using `selectComputerMove()` so applied moves automatically use the recommended strategy.
+
+Verification:
+- `npm test` — passed; 30 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/game/gameMoves.js`
+- `test/computerMove.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 7 should render the 3x3 board UI.
 
