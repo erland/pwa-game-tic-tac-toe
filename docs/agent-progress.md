@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 8 completed. Human click/tap interaction is connected to the board.
+Step 9 completed. Human and computer turn flow is connected.
 
 ## Steps
 
@@ -14,7 +14,7 @@ Step 8 completed. Human click/tap interaction is connected to the board.
 - [x] Step 6 — Add recommended computer strategy: win, block, center, corners, edges.
 - [x] Step 7 — Render the 3x3 board UI.
 - [x] Step 8 — Connect human moves to board interaction.
-- [ ] Step 9 — Connect computer responses and complete turn flow.
+- [x] Step 9 — Connect computer responses and complete turn flow.
 - [ ] Step 10 — Add result messages and winning-cell highlights.
 - [ ] Step 11 — Add New Game behavior.
 - [ ] Step 12 — Add optional score tracking if desired.
@@ -274,3 +274,33 @@ Changed files:
 
 Known follow-ups:
 - Step 9 should connect computer responses and complete the human-computer turn flow.
+
+### Step 9 — Connect computer responses and complete turn flow
+
+Completed.
+
+Architecture pass:
+- Added a focused turn-flow helper so the UI can complete computer turns without duplicating turn validation rules.
+- Affected files: `src/game/turnFlow.js`, `src/main.js`, `test/turnFlow.test.js`, `docs/agent-progress.md`.
+- Stable contracts: human moves still use `applyHumanMove()`; computer moves still use `applyComputerMove()`; board interaction remains disabled outside the human turn through `isCellInteractive()`.
+- Tests: added coverage for pending computer-turn detection, applying exactly one computer move, and rejecting invalid turn-flow requests.
+- Risks/assumptions: a short timer is used to show the computer-turn state. Restart behavior is intentionally deferred to Step 11.
+
+Implementation pass:
+- Added `isComputerTurnPending()` and `completeComputerTurn()` helpers.
+- Updated the UI flow so a valid human move renders the computer-thinking state and then applies one computer move.
+- Kept board interaction locked during the computer turn through existing board interactivity rules.
+- Added a startup computer-turn check for future configurations where the computer may start.
+
+Verification:
+- `npm test` — passed; 41 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/game/turnFlow.js`
+- `src/main.js`
+- `test/turnFlow.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 10 should add explicit result messages and winning-cell highlights.
