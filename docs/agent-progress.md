@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 10 completed. Result messages and winning-cell highlights are visible.
+Step 11 completed. New Game behavior is available and verified.
 
 ## Steps
 
@@ -16,7 +16,7 @@ Step 10 completed. Result messages and winning-cell highlights are visible.
 - [x] Step 8 — Connect human moves to board interaction.
 - [x] Step 9 — Connect computer responses and complete turn flow.
 - [x] Step 10 — Add result messages and winning-cell highlights.
-- [ ] Step 11 — Add New Game behavior.
+- [x] Step 11 — Add New Game behavior.
 - [ ] Step 12 — Add optional score tracking if desired.
 - [ ] Step 13 — Implement responsive mobile-first styling.
 - [ ] Step 14 — Refine desktop layout.
@@ -339,3 +339,34 @@ Changed files:
 
 Known follow-ups:
 - Step 11 should add New Game behavior.
+
+
+### Step 11 — Add New Game behavior
+
+Completed.
+
+Architecture pass:
+- Added a small controls component for user actions while keeping game reset behavior backed by the existing game-state module.
+- Affected files: `src/components/GameControls.js`, `src/main.js`, `src/styles.css`, `test/gameControls.test.js`, `docs/agent-progress.md`.
+- Stable contracts: `resetGameState()` continues to clear the board, result state, and winning cells; the board and status components remain rendering-only components; existing move and turn-flow behavior is preserved.
+- Tests: added coverage for the New Game control label and the reset behavior required by this step.
+- Risks/assumptions: score tracking is intentionally deferred to Step 12, so New Game does not manage score state.
+
+Implementation pass:
+- Added a New Game button below the board.
+- Wired the button to clear any pending computer move, reset the game state, clear unavailable-move feedback, re-render the board, and schedule a computer move if a future configuration starts with the computer.
+- Added button styling consistent with the existing shell.
+
+Verification:
+- `npm test` — passed; 50 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/components/GameControls.js`
+- `src/main.js`
+- `src/styles.css`
+- `test/gameControls.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 12 can add optional score tracking if desired.

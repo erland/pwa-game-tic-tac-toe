@@ -1,14 +1,24 @@
 import { renderGameBoard } from "./components/GameBoard.js";
+import { renderGameControls } from "./components/GameControls.js";
 import { getStatusMessage } from "./components/GameStatus.js";
 import { applyHumanMove, MOVE_RESULT } from "./game/gameMoves.js";
-import { createNewGameState } from "./game/gameState.js";
+import { createNewGameState, resetGameState } from "./game/gameState.js";
 import { completeComputerTurn, isComputerTurnPending } from "./game/turnFlow.js";
 
 const app = document.querySelector("#app");
 let gameState = createNewGameState();
 let computerMoveTimer = null;
+let lastMoveResult = null;
 
-function render(lastMoveResult = null) {
+function clearPendingComputerMove() {
+  if (computerMoveTimer !== null) {
+    window.clearTimeout(computerMoveTimer);
+    computerMoveTimer = null;
+  }
+}
+
+
+function render() {
   app.innerHTML = `
     <section class="app-shell" aria-labelledby="app-title">
       <div class="hero">
@@ -25,6 +35,7 @@ function render(lastMoveResult = null) {
           <p class="game-card__status">${getStatusMessage(gameState, lastMoveResult)}</p>
         </div>
         <div id="board-root"></div>
+        <div id="controls-root"></div>
       </section>
     </section>
   `;
@@ -32,6 +43,12 @@ function render(lastMoveResult = null) {
   document.querySelector("#board-root").append(
     renderGameBoard(gameState, {
       onCellSelect: handleCellSelect,
+    }),
+  );
+
+  document.querySelector("#controls-root").append(
+    renderGameControls({
+      onNewGame: handleNewGame,
     }),
   );
 }
@@ -50,18 +67,29 @@ function scheduleComputerMove() {
 
     const result = completeComputerTurn(gameState);
     gameState = result.state;
-    render(result.moveResult);
+    lastMoveResult = result.moveResult;
+    render();
   }, 250);
 }
 
 function handleCellSelect(cellIndex) {
   const result = applyHumanMove(gameState, cellIndex);
   gameState = result.state;
-  render(result.moveResult);
+  lastMoveResult = result.moveResult;
+  render();
 
   if (result.moveResult === MOVE_RESULT.APPLIED) {
     scheduleComputerMove();
   }
+}
+
+
+function handleNewGame() {
+  clearPendingComputerMove();
+  gameState = resetGameState(gameState);
+  lastMoveResult = null;
+  render();
+  scheduleComputerMove();
 }
 
 render();
