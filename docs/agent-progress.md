@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 19 completed. Automated tests for game logic and computer strategy are expanded and verified.
+Step 20 completed. UI interaction tests are added and verified.
 
 ## Steps
 
@@ -25,7 +25,7 @@ Step 19 completed. Automated tests for game logic and computer strategy are expa
 - [x] Step 17 — Add PWA manifest and icons.
 - [x] Step 18 — Add service worker registration and offline caching.
 - [x] Step 19 — Add automated tests for game logic and computer strategy.
-- [ ] Step 20 — Add UI interaction tests or documented manual QA.
+- [x] Step 20 — Add UI interaction tests or documented manual QA.
 - [ ] Step 21 — Run final production build and PWA/offline verification.
 
 ## Step log
@@ -673,3 +673,29 @@ Changed files:
 Known follow-ups:
 - Step 20 should add UI interaction tests or documented manual QA.
 
+### Step 20 — Add UI interaction tests or documented manual QA
+
+Completed.
+
+Architecture pass:
+- Added focused UI interaction tests without changing application behavior.
+- Affected files: `test/uiInteraction.test.js`, `docs/agent-progress.md`.
+- Stable contracts: board rendering remains component-driven; empty human-turn cells call `onCellSelect`; occupied, computer-turn, and completed-game cells remain non-interactive; New Game continues to reset state through its callback.
+- Tests: added Node-based DOM stub interaction coverage for board cell selection, disabled/non-selectable cells, New Game activation, status feedback, full human/computer interaction flow, and reset flow.
+- Risks/assumptions: tests use lightweight DOM stubs consistent with existing component tests rather than a browser automation dependency.
+
+Implementation pass:
+- Added `test/uiInteraction.test.js` to exercise user-facing interactions through rendered component event handlers.
+- Covered a click-driven human move followed by a computer response using the existing move and turn-flow modules.
+- Covered New Game reset through the rendered control callback.
+
+Verification:
+- `npm test` — passed; 88 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `test/uiInteraction.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 21 should run final production build and PWA/offline verification.
