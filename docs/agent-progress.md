@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 20 completed. UI interaction tests are added and verified.
+All delivery-plan steps completed. Final production build and PWA/offline verification are recorded.
 
 ## Steps
 
@@ -26,7 +26,7 @@ Step 20 completed. UI interaction tests are added and verified.
 - [x] Step 18 — Add service worker registration and offline caching.
 - [x] Step 19 — Add automated tests for game logic and computer strategy.
 - [x] Step 20 — Add UI interaction tests or documented manual QA.
-- [ ] Step 21 — Run final production build and PWA/offline verification.
+- [x] Step 21 — Run final production build and PWA/offline verification.
 
 ## Step log
 
@@ -699,3 +699,31 @@ Changed files:
 
 Known follow-ups:
 - Step 21 should run final production build and PWA/offline verification.
+
+
+### Step 21 — Run final production build and PWA/offline verification
+
+Completed.
+
+Architecture pass:
+- Final verification focused on the existing production build pipeline, generated `dist/` output, PWA manifest assets, service worker assets, and documented QA evidence.
+- Affected files: `docs/final-qa-report.md`, `docs/agent-progress.md`.
+- Stable contracts: package scripts `test`, `build`, and `preview`; production output under `dist/`; service worker and manifest paths already referenced by `index.html`.
+- Tests: no new product behavior tests were required because this step verifies the completed app. Existing automated tests already cover game logic, UI behavior, manifest metadata, and service-worker behavior.
+- Risks/assumptions: browser-specific PWA installation UI cannot be fully exercised in this command-line environment, so manual device/browser install validation remains documented as a follow-up.
+
+Implementation pass:
+- Added a final QA report documenting production build, preview route checks, PWA/offline test coverage, and manual browser verification commands.
+- Ran the final verification commands and local production preview asset checks.
+
+Verification:
+- `npm test` — passed; 88 tests passed.
+- `npm run build` — passed.
+- `npm run preview` against `dist/` — verified `/`, `/index.html`, `/src/main.js`, `/src/styles.css`, `/manifest.webmanifest`, `/service-worker.js`, `/icons/icon-192.svg`, `/icons/icon-512.svg`, `/icons/icon-maskable.svg`, and `/nonexistent-route` all returned HTTP 200.
+
+Changed files:
+- `docs/final-qa-report.md`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Perform real installed-PWA launch and browser-managed offline reload validation on target browsers/devices.
