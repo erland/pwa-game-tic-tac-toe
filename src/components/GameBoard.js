@@ -1,5 +1,62 @@
 import { BOARD_SIZE, CELL_STATES, GAME_STATUS, PLAYERS } from "../game/gameState.js";
 
+export const KEYBOARD_NAVIGATION_KEYS = Object.freeze([
+  "ArrowUp",
+  "ArrowRight",
+  "ArrowDown",
+  "ArrowLeft",
+  "Home",
+  "End",
+]);
+
+function isKeyboardNavigationKey(key) {
+  return KEYBOARD_NAVIGATION_KEYS.includes(key);
+}
+
+export function getKeyboardNavigationTargetIndex(currentIndex, key) {
+  const rowStart = Math.floor(currentIndex / 3) * 3;
+  const rowEnd = rowStart + 2;
+
+  switch (key) {
+    case "ArrowUp":
+      return Math.max(0, currentIndex - 3);
+    case "ArrowRight":
+      return Math.min(rowEnd, currentIndex + 1);
+    case "ArrowDown":
+      return Math.min(BOARD_SIZE - 1, currentIndex + 3);
+    case "ArrowLeft":
+      return Math.max(rowStart, currentIndex - 1);
+    case "Home":
+      return rowStart;
+    case "End":
+      return rowEnd;
+    default:
+      return currentIndex;
+  }
+}
+
+function focusCell(board, targetIndex) {
+  const targetCell = board.querySelector(`[data-cell-index="${targetIndex}"]`);
+
+  if (targetCell && typeof targetCell.focus === "function") {
+    targetCell.focus();
+  }
+}
+
+function handleCellKeyDown(event, index) {
+  if (!isKeyboardNavigationKey(event.key)) {
+    return;
+  }
+
+  event.preventDefault();
+
+  const board = event.currentTarget.closest(".game-board");
+
+  if (board) {
+    focusCell(board, getKeyboardNavigationTargetIndex(index, event.key));
+  }
+}
+
 function getCellLabel(cellState, index, state) {
   const row = Math.floor(index / 3) + 1;
   const column = (index % 3) + 1;
@@ -51,12 +108,17 @@ export function renderGameCell(state, index, options = {}) {
   cell.dataset.cellIndex = String(index);
   cell.dataset.cellState = cellState;
   cell.setAttribute("aria-label", getCellLabel(cellState, index, state));
+  cell.setAttribute("aria-keyshortcuts", "Enter Space ArrowUp ArrowRight ArrowDown ArrowLeft Home End");
 
   if (isWinningCell(state, index)) {
     cell.setAttribute("aria-current", "true");
   }
   cell.disabled = !isCellInteractive(state, index);
   cell.textContent = getCellSymbol(cellState, state);
+
+  cell.addEventListener("keydown", (event) => {
+    handleCellKeyDown(event, index);
+  });
 
   if (isCellInteractive(state, index) && typeof options.onCellSelect === "function") {
     cell.addEventListener("click", () => {

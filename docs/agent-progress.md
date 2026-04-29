@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 14 completed. Desktop layout refinement is implemented and verified.
+Step 15 completed. Keyboard accessibility is implemented and verified.
 
 ## Steps
 
@@ -20,7 +20,7 @@ Step 14 completed. Desktop layout refinement is implemented and verified.
 - [x] Step 12 — Add optional score tracking if desired.
 - [x] Step 13 — Implement responsive mobile-first styling.
 - [x] Step 14 — Refine desktop layout.
-- [ ] Step 15 — Add keyboard accessibility.
+- [x] Step 15 — Add keyboard accessibility.
 - [ ] Step 16 — Add screen-reader labels and live status announcements.
 - [ ] Step 17 — Add PWA manifest and icons.
 - [ ] Step 18 — Add service worker registration and offline caching.
@@ -469,3 +469,45 @@ Changed files:
 Known follow-ups:
 - Step 15 should add keyboard accessibility.
 
+
+
+### Step 15 — Add keyboard accessibility
+
+Completed.
+
+Architecture pass:
+- Affected files: `src/components/GameBoard.js`, `test/gameBoard.test.js`.
+- Stable contracts: board rendering still uses `renderGameBoard(state, options)`, cell selection still uses `onCellSelect(index)`, and cell interactivity remains governed by `isCellInteractive()`.
+- Tests: expanded board component tests with keyboard navigation target behavior and rendered cell keyboard metadata.
+- Risks: keyboard improvements should not trigger moves during the computer turn or after game completion; existing disabled-state behavior was preserved.
+
+Implementation pass:
+- Added explicit keyboard navigation support for board cells using Arrow keys, Home, and End.
+- Added `aria-keyshortcuts` metadata for Enter, Space, Arrow keys, Home, and End.
+- Preserved native button activation for Enter and Space.
+- Kept click/tap move handling unchanged.
+
+Test pass:
+- Added tests confirming keyboard navigation stays within the 3x3 board.
+- Added tests confirming rendered cells expose keyboard shortcuts and keydown handling.
+
+Review pass:
+- Scope remained limited to Step 15 keyboard accessibility.
+- No screen-reader live-region behavior was added because that is Step 16.
+- No PWA manifest or service worker work was added.
+
+Documentation pass:
+- Marked Step 15 complete.
+- Recorded changed files, verification status, and follow-up items.
+
+Changed files:
+- `src/components/GameBoard.js`
+- `test/gameBoard.test.js`
+- `docs/agent-progress.md`
+
+Verification:
+- `npm test` — passed, 65 tests passed.
+- `npm run build` — passed.
+
+Known follow-ups:
+- Step 16 should add screen-reader labels and live status announcements.
