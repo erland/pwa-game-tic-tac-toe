@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 9 completed. Human and computer turn flow is connected.
+Step 10 completed. Result messages and winning-cell highlights are visible.
 
 ## Steps
 
@@ -15,7 +15,7 @@ Step 9 completed. Human and computer turn flow is connected.
 - [x] Step 7 — Render the 3x3 board UI.
 - [x] Step 8 — Connect human moves to board interaction.
 - [x] Step 9 — Connect computer responses and complete turn flow.
-- [ ] Step 10 — Add result messages and winning-cell highlights.
+- [x] Step 10 — Add result messages and winning-cell highlights.
 - [ ] Step 11 — Add New Game behavior.
 - [ ] Step 12 — Add optional score tracking if desired.
 - [ ] Step 13 — Implement responsive mobile-first styling.
@@ -304,3 +304,38 @@ Changed files:
 
 Known follow-ups:
 - Step 10 should add explicit result messages and winning-cell highlights.
+
+
+### Step 10 — Add result messages and winning-cell highlights
+
+Completed.
+
+Architecture pass:
+- Added a focused status-message component helper so result text is reusable and testable outside the DOM-rendering entry point.
+- Extended the existing board component with winning-cell helpers and classes rather than changing the game-state contract.
+- Affected files: `src/components/GameStatus.js`, `src/components/GameBoard.js`, `src/main.js`, `src/styles.css`, `test/gameStatus.test.js`, `test/gameBoard.test.js`, `docs/agent-progress.md`.
+- Stable contracts: game status values still come from `GAME_STATUS`; winning cells still come from `state.winningCells`; board rendering still accepts the same state shape and optional `onCellSelect` callback.
+- Tests: added status-message coverage and winning-cell class helper coverage.
+- Risks/assumptions: New Game behavior is intentionally deferred to Step 11.
+
+Implementation pass:
+- Added explicit status messages for human win, computer win, draw, human turn, computer turn, and unavailable moves.
+- Updated the app shell to use the shared status-message helper.
+- Added winning-cell detection and a `game-cell--winning` class for cells listed in `state.winningCells`.
+- Added a non-color indicator through a strong outline and `aria-current="true"` on winning cells.
+
+Verification:
+- `npm test` — passed; 48 tests passed.
+- `npm run build` — passed.
+
+Changed files:
+- `src/components/GameStatus.js`
+- `src/components/GameBoard.js`
+- `src/main.js`
+- `src/styles.css`
+- `test/gameStatus.test.js`
+- `test/gameBoard.test.js`
+- `docs/agent-progress.md`
+
+Known follow-ups:
+- Step 11 should add New Game behavior.

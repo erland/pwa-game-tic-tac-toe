@@ -1,27 +1,12 @@
 import { renderGameBoard } from "./components/GameBoard.js";
+import { getStatusMessage } from "./components/GameStatus.js";
 import { applyHumanMove, MOVE_RESULT } from "./game/gameMoves.js";
-import { createNewGameState, GAME_STATUS, PLAYERS } from "./game/gameState.js";
+import { createNewGameState } from "./game/gameState.js";
 import { completeComputerTurn, isComputerTurnPending } from "./game/turnFlow.js";
 
 const app = document.querySelector("#app");
 let gameState = createNewGameState();
 let computerMoveTimer = null;
-
-function getStatusMessage(state, lastMoveResult = null) {
-  if (lastMoveResult && lastMoveResult !== MOVE_RESULT.APPLIED) {
-    return "That move is not available.";
-  }
-
-  if (state.status !== GAME_STATUS.ACTIVE) {
-    return "Game complete.";
-  }
-
-  if (state.currentTurn === PLAYERS.HUMAN) {
-    return "Your turn. Select an empty cell.";
-  }
-
-  return "Computer is thinking.";
-}
 
 function render(lastMoveResult = null) {
   app.innerHTML = `

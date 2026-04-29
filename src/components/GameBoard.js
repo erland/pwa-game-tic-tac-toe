@@ -15,6 +15,14 @@ function getCellLabel(cellState, index, state) {
   return `Row ${row}, column ${column}, empty`;
 }
 
+export function isWinningCell(state, index) {
+  return Array.isArray(state.winningCells) && state.winningCells.includes(index);
+}
+
+export function getCellClassName(state, index) {
+  return isWinningCell(state, index) ? "game-cell game-cell--winning" : "game-cell";
+}
+
 export function getCellSymbol(cellState, state) {
   if (cellState === CELL_STATES.HUMAN) {
     return state.humanSymbol;
@@ -38,11 +46,15 @@ export function isCellInteractive(state, index) {
 export function renderGameCell(state, index, options = {}) {
   const cellState = state.board[index];
   const cell = document.createElement("button");
-  cell.className = "game-cell";
+  cell.className = getCellClassName(state, index);
   cell.type = "button";
   cell.dataset.cellIndex = String(index);
   cell.dataset.cellState = cellState;
   cell.setAttribute("aria-label", getCellLabel(cellState, index, state));
+
+  if (isWinningCell(state, index)) {
+    cell.setAttribute("aria-current", "true");
+  }
   cell.disabled = !isCellInteractive(state, index);
   cell.textContent = getCellSymbol(cellState, state);
 
